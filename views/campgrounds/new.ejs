@@ -1,0 +1,86 @@
+<% layout('layouts/boilerplate') %>
+
+    <div class="row">
+        <h1 class="text-center">New Campground</h1>
+        <div class="col-6 offset-3">
+            <form action="/campgrounds" method="POST" novalidate class="validated-form" enctype="multipart/form-data">
+                <div class=" mb-3">
+                    <label class="form-label" for="title">Campground Title</label>
+                    <input class="form-control" type="text" id="title" name="campground[title]" required>
+                    <div class="valid-feedback">
+                        Looks good!
+                    </div>
+                    <div class="invalid-feedback">
+                        Please choose a title.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="location">Enter Location </label>
+                    <input class="form-control" type="text" id="title" name="campground[location]" required>
+                    <div class="valid-feedback">
+                        Looks good!
+                    </div>
+                    <div class="invalid-feedback">
+                        Please provide a valid location.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="price">Campground Price</label>
+                    <div class="input-group">
+                        <span class="input-group-text" id="price-label">&#x20B9</span>
+                        <input type="text" class="form-control" id="price" name="campground[price]" placeholder="00"
+                            aria-label="price" aria-describedby="price-label" required>
+                        <div class="valid-feedback">
+                            Looks good!
+                        </div>
+                        <div class="invalid-feedback">
+                            Please enter valid price.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="textarea">Description</label>
+                    <textarea class="form-control" id="textarea" name="campground[description]" required></textarea>
+                    <div class="valid-feedback">
+                        Looks good!
+                    </div>
+                    <div class="invalid-feedback">
+                        Please provide description.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Add Images</label>
+                    <input class="form-control" type="file" id="image" name="image" multiple>
+                    <small class="text-muted d-block mt-1" id="file-names">
+                        No files selected
+                    </small>
+                    <div class="valid-feedback">
+                        Looks good!
+                    </div>
+                    <div class="invalid-feedback">
+                        Please select at least one image.
+                    </div>
+                </div>
+
+                <script>
+                    const fileInput = document.getElementById('image');
+                    const fileNames = document.getElementById('file-names');
+                    fileInput.addEventListener('change', () => {
+                        fileNames.textContent = fileInput.files.length
+                            ? Array.from(fileInput.files).map(f => f.name).join(', ')
+                            : 'No files selected';
+                    });
+                </script>
+
+                <div class="mb-3"> <button class="btn btn-success">Add Campground</button>
+                </div>
+
+            </form>
+            <!-- <a href="/campgrounds">All Campgrounds</a> -->
+
+        </div>
+    </div>
