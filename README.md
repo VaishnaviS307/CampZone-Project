@@ -1,0 +1,2 @@
+CampZone is a full-stack web application that allows users to discover, create, and review campgrounds from different locations. The platform provides a complete CRUD (Create, Read, Update, Delete) experience with authentication, authorization, image uploads, and interactive maps.
+This project demonstrates the implementation of RESTful routing, secure user authentication, database management, and cloud-based services integration.
